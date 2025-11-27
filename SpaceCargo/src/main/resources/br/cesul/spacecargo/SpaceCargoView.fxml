@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.cesul.spacecargo.view.SpaceCargoView"
+            prefWidth="800" prefHeight="600">
+
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Desc:"/>
+                <TextField fx:id="txtDesc" promptText="Carga..." HBox.hgrow="ALWAYS"/>
+
+                <Label text="Destino:"/>
+                <TextField fx:id="txtDest" promptText="Planeta..." prefWidth="150"/>
+
+                <Label text="Peso (kg):"/>
+                <Spinner fx:id="spnWeight" prefWidth="100" editable="true"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button text="Adicionar Carga" onAction="#onAdd" style="-fx-font-weight: bold"/>
+                <Separator orientation="VERTICAL"/>
+                <Button text="Alternar Frágil" onAction="#onToggle"/>
+                <Button text="Atualizar Peso" onAction="#onUpdate"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colDesc" text="Descrição" prefWidth="250"/>
+                <TableColumn fx:id="colDest" text="Destino" prefWidth="150"/>
+                <TableColumn fx:id="colWeight" text="Peso" prefWidth="100"/>
+                <TableColumn fx:id="colFragile" text="Frágil?" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10">
+            <padding><Insets top="5" right="10" bottom="5" left="10"/></padding>
+            <ProgressIndicator fx:id="progress" visible="false" prefHeight="20" prefWidth="20"/>
+            <Label fx:id="lblError" textFill="red"/>
+        </HBox>
+    </bottom>
+</BorderPane>
